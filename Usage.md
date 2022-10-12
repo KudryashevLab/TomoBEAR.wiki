@@ -171,7 +171,7 @@ tilt stacks.
             "apix": 2.62,
             "tilt_angles": [-60.0, -58.0, -56.0, -54.0, -52.0, -50.0, -48.0, -46.0, -44.0, -42.0, -40.0, -38.0, -36.0, -34.0, -32.0, -30.0, -28.0, -26.024.0, -22.0, -20.0, -18.0, -16.0, -14.0, -12.0, -10.0, -8.0, -6.0, -4.0, -2.0, 0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 0, 24.0, 26. , 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0],
             "gold_bead_size_in_nm": 9
-    
+
         },
         "MetaData": {
         },
@@ -285,19 +285,105 @@ tilt stacks.
     }
 ```
 
+# Particles generation options
+
+In TomoBEAR particles are automatically generated either after template matching on the `TemplateMatchingPostProcessing` step and during alignment/classification projects on the `DynamoAlignmentProject` steps. As well, if template matching cannot be used in a particular project, user may use ``"StopPipeline"`` module after ``"Reconstruction"`` step to pause processing, pick particles manually, put `Dynamo`-like table with picked particles coordinates and orientations in the `particles_table` folder in project's processing folder and resume processing.
+
+In `TomoBEAR` for automated particles generation you may choose one of the following tools to be used:
+- `Dynamo` - in this case particles will be cropped from CTF-corrected tomograms;
+- `SUSAN` - in this case particles will be reconstructed from individually CTF-corrected sub-stacks which were cropped from aligned non-CTF-corrected tilt stacks.
+
+By default `TomoBEAR` is using `Dynamo` for particles generation. In order to use `SUSAN`-base particles reconstruction add ``"use_susan": true`` in ``"general"`` section of your input JSON file. As well, for each of the particles producing steps(`TemplateMatchingPostProcessing` and `DynamoAlignmentProject`) you may change the following `SUSAN` parameters default values:
+
+```json
+{
+  "ctf_correction_method": "defocus_file",
+  "susan_padding": 200,
+  "per_particle_ctf_correction": "phase_flip",
+  "padding_policy": "zero",
+  "normalization": "zm"
+}
+```
+
+As well, you may divide particles into so-called boxes (`Dynamo` dboxes-like batches) using ``"as_boxes": true`` (which is default) in ``"general"`` section of your JSON file:
+- `Dynamo`: batch size is permanent and equal to 1000 prtcs/batch;
+- `SUSAN`: batch size can be set by changing ``"susan_particles_batch"`` parameter default value (1000 prts/batch) in ``"general"`` section of an input JSON file.
+
 # Executing the Workflow
 
 After you have generated an apropriate json file for your project you
-may start the processing. There are two different execution strategies
-which are described further in the follwoing chapters.
+may start the processing. There are several different execution strategies
+which are described further in the following chapters.
 
-## Local Execution
+## Local Execution (Offline)
 
-To execute the workflow you just need to type:
-
+To execute the workflow you just need to type in shell:
 ```shell
     ./run_tomoBEAR.sh local /path/to/project.json /path/to/defaults.json
 ```
+or in the MATLAB command window:
+```matlab
+    runTomoBear("local", "/path/to/input.json", "/path/to/defaults.json")
+```
+
+## Local Execution (Live)
+**This is experimental feature which is currently available only in development version under `develop_live` branch. Note that other `TomoBEAR` functionality in that brunch may differ from `main`.**
+
+You may try out our new feature of the live data processing as it comes from the microscope! The main goal is to screen sample quality, e.g. identify presence of your molecular target in the sample. Main prerequisite for live data processing using `TomoBEAR` is an availability for `TomoBEAR` to access the data folder where collected files are appearing.
+
+Currently, we have implemented "live" data processing for single-shot data collection mode. In this mode data is processed in "tilt serie by tilt serie" order. User needs to add two additional parameters to the input JSON file in the ``"general"`` section:
+- `"minimum_files"` - number of files needed to consider tilt serie to be fully collected and subjected to processing (default: 15);
+- `"listening_time_threshold_in_minutes"` - threshold for a period of time passed from the latest arrived file of a tilt serie upon which that tilt serie would be considered as a fully collected and subjected to processing irregarding of the number of collected files (default: 15 [min]).
+
+To reduce processing time in the live mode we have additionally implemented option of a simple summation of dose-fractioned movie frames into corresponding tilt images instead of the full motion correction procedure. Corresponding example of the JSON file for live data processing setup is provided below:
+
+```json
+{
+    "general": {
+        "project_name": "your project name",
+        "project_description": "your project name description",
+        "data_path": "/path/to/live/data/folder/prefix*.tif",
+        "processing_path": "/path/to/processing/folder",
+        "expected_symmetrie": "Cx",
+        "gold_bead_size_in_nm": xx,
+        "rotation_tilt_axis": xx,
+        "aligned_stack_binning": 8,
+        "pre_aligned_stack_binning": 8,
+        "reconstruction_thickness": xxxx,
+        "minimum_files": 41,
+        "listening_time_threshold_in_minutes": 10
+    },
+    "MetaData": {
+    },
+    "SortFiles": {
+    },
+    "MotionCor2": {
+        "method": "SumOnly",
+        "execution_method": "sequential"
+    },
+    "CreateStacks": {
+    },
+    "DynamoTiltSeriesAlignment": {
+    },
+    "DynamoCleanStacks": {
+    },
+    "BatchRunTomo": {
+        "skip_steps": [4, 7, 9],
+        "ending_step": 13
+    },
+    "BinStacks": {
+    },
+    "Reconstruct": {
+    }
+}
+```
+Since live data processing mainly serves for sample quality check, in order to additionally reduce processing times we would advice to use low binning values for `"pre_aligned_stack_binning"` and `"aligned_stack_binning"` parameters (e.g. 16 or 8, as in the example provided above).
+
+Finally, to start `TomoBEAR` execution in live mode user need to type in the MATLAB command window:
+```matlab
+    runTomoBear("local_live", "/path/to/input.json", "/path/to/defaults.json")
+```
+
 ## SLURM Execution
 
 For the execution of the workflow on a cluster you need to adjust the
