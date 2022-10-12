@@ -1,4 +1,7 @@
-Here you can find frequently asked questions which appear from time to time when you process data with tomoBEAR:
+Here you can find frequently asked questions which appear from time to time when you process data with `TomoBEAR`:
 
-1. What can I do if tomoBEAR outputs "out of memory" during execution of the module DynamoTiltSeriesAlignment?
-* If you are running the module in parallel execution mode set the parameter `execution_method` in the `DynamoTiltSeriesAlignment` block to `sequential`. Then the execution will be slower because only one tilt stack will be processed at a time but the memory consumption will be less.
+1. What can I do if `TomoBEAR` outputs `out of memory` error during execution of the module `DynamoTiltSeriesAlignment`?
+* If you are running the module in parallel execution mode set the parameter `"execution_method"` in the `DynamoTiltSeriesAlignment` block to `"sequential"`. Then the execution will be slower because only one tilt stack will be processed at a time but the memory consumption will be less.
+
+2. What can I do if `TomoBEAR` outputs `out of memory` error during execution of the module `DynamoAlignmentProject`?
+* This usually happens at low binning values (e.g., bin2 or bin1). You may put additional parameter `"dt_crop_in_memory": 0` to the corresponding `DynamoAlignmentProject` sections in order to prevent keeping the whole tomogram in the memory during processing. This will slow down processing because `Dynamo` will read tomogram volume several times but the memory consumption will be less.
