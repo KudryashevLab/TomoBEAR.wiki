@@ -4,12 +4,12 @@ If you followed the instructions thoroughly then you should have a
 working copy of TomoBEAR. Now you need to generate a json file for your
 project to start to process your acquired cryo EM data automated.
 
-# Raw Tomography Data with Fiducials
+## Raw Tomography Data with Fiducials
 
 To process tomogrpahy data with fiducials the following template should
-be used as configuration for the pipeline. For some projects there are
-more sophisticted features available which can be switched on or fine
-tuned if needed.
+be used as configuration for the pipeline:
+<details>
+<summary><b> Example of full JSON file to process raw tomography data with fiducials (expand to see).</b></summary>
 
 ```json
     {
@@ -77,10 +77,16 @@ tuned if needed.
         }
     }
 ```
+</details>
+</br>
+
+For some projects there are more sophisticted features available which can be switched on or fine tuned if needed.
 
 ## Raw Tomography Data without Fiducials
 
-Focuse Ion-beam Milling Tomography Data
+To process tomogrpahy data without fiducials (for example, focused ion-beam milling data) the following template should be used as configuration for the pipeline:
+<details>
+<summary><b> Example of full JSON file to process raw tomogrpahy data without fiducials (expand to see).</b></summary>
 
 ```json
     {
@@ -152,12 +158,15 @@ Focuse Ion-beam Milling Tomography Data
         }
     }
 ```
+</details>
 
-# Tilt Stacks with Fiducials
+## Tilt Stacks with Fiducials
 
-If you want to process already assembled tilt stacks with tomoBEAR you
+If you want to process already assembled tilt stacks with `TomoBEAR` you
 need to provide the tilt angles in the order in which they apear in the
 tilt stacks.
+<details>
+<summary><b> Example of full JSON file to process assembled tilt stacks with fiducials (expand to see).</b></summary>
 
 ```json
     {
@@ -284,8 +293,9 @@ tilt stacks.
         }
     }
 ```
+</details>
 
-# Particles generation options
+## Particles generation options
 
 In TomoBEAR particles are automatically generated either after template matching on the `"TemplateMatchingPostProcessing"` step and during alignment/classification projects on the `"DynamoAlignmentProject"` steps. As well, if template matching cannot be used in a particular project, user may use ``"StopPipeline"`` module after ``"Reconstruction"`` step to pause processing, pick particles manually, put `Dynamo`-like table with picked particles coordinates and orientations in the `particles_table` folder in project's processing folder and resume processing.
 
@@ -649,25 +659,8 @@ As well, you may divide particles into so-called boxes (`Dynamo` dboxes-like bat
 ```
 </details>
 
-# Executing the Workflow
-
-After you have generated an apropriate json file for your project you
-may start the processing. There are several different execution strategies
-which are described further in the following chapters.
-
-## Local Execution (Offline)
-
-To execute the workflow you just need to type in shell:
-```shell
-    ./run_tomoBEAR.sh local /path/to/project.json /path/to/defaults.json
-```
-or in the MATLAB command window:
-```matlab
-    runTomoBear("local", "/path/to/input.json", "/path/to/defaults.json")
-```
-
-## Local Execution (Live)
-**This is experimental feature which is currently available only in development version under `develop_live` branch. Note that other `TomoBEAR` functionality in that brunch may differ from `main`.**
+## Live data processing
+**This is an experimental feature which is currently available only in development version under `develop_live` branch. Note that other `TomoBEAR` functionality in that brunch may differ from `main`.**
 
 You may try out our new feature of the live data processing as it comes from the microscope! The main goal is to screen sample quality, e.g. identify presence of your molecular target in the sample. Main prerequisite for live data processing using `TomoBEAR` is an availability for `TomoBEAR` to access the data folder where collected files are appearing.
 
@@ -719,7 +712,27 @@ To reduce processing time in the live mode we have additionally implemented opti
 ```
 Since live data processing mainly serves for sample quality check, in order to additionally reduce processing times we would advice to use low binning values for `"pre_aligned_stack_binning"` and `"aligned_stack_binning"` parameters (e.g. 16 or 8, as in the example provided above).
 
-Finally, to start `TomoBEAR` execution in live mode user need to type in the MATLAB command window:
+# Executing the Workflow
+
+After you have generated an apropriate json file for your project you
+may start the processing. There are several different execution strategies
+which are described further in the following chapters.
+
+## Local Execution (Offline)
+
+To execute the workflow you just need to type in shell:
+```shell
+    ./run_tomoBEAR.sh local /path/to/project.json /path/to/defaults.json
+```
+or in the MATLAB command window:
+```matlab
+    runTomoBear("local", "/path/to/input.json", "/path/to/defaults.json")
+```
+
+## Local Execution (Live)
+**This is an experimental feature which is currently available only in development version under `develop_live` branch. Note that other `TomoBEAR` functionality in that brunch may differ from `main`.**
+
+To start `TomoBEAR` execution in live mode user need to type in the MATLAB command window:
 ```matlab
     runTomoBear("local_live", "/path/to/input.json", "/path/to/defaults.json")
 ```
