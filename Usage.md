@@ -287,27 +287,367 @@ tilt stacks.
 
 # Particles generation options
 
-In TomoBEAR particles are automatically generated either after template matching on the `TemplateMatchingPostProcessing` step and during alignment/classification projects on the `DynamoAlignmentProject` steps. As well, if template matching cannot be used in a particular project, user may use ``"StopPipeline"`` module after ``"Reconstruction"`` step to pause processing, pick particles manually, put `Dynamo`-like table with picked particles coordinates and orientations in the `particles_table` folder in project's processing folder and resume processing.
+In TomoBEAR particles are automatically generated either after template matching on the `"TemplateMatchingPostProcessing"` step and during alignment/classification projects on the `"DynamoAlignmentProject"` steps. As well, if template matching cannot be used in a particular project, user may use ``"StopPipeline"`` module after ``"Reconstruction"`` step to pause processing, pick particles manually, put `Dynamo`-like table with picked particles coordinates and orientations in the `particles_table` folder in project's processing folder and resume processing.
 
 In `TomoBEAR` for automated particles generation you may choose one of the following tools to be used:
 - `Dynamo` - in this case particles will be cropped from CTF-corrected tomograms;
 - `SUSAN` - in this case particles will be reconstructed from individually CTF-corrected sub-stacks which were cropped from aligned non-CTF-corrected tilt stacks.
 
-By default `TomoBEAR` is using `Dynamo` for particles generation. In order to use `SUSAN`-base particles reconstruction add ``"use_susan": true`` in ``"general"`` section of your input JSON file. As well, for each of the particles producing steps(`TemplateMatchingPostProcessing` and `DynamoAlignmentProject`) you may change the following `SUSAN` parameters default values:
+By default `TomoBEAR` is using `Dynamo` for particles generation. In order to use `SUSAN`-base particles reconstruction add ``"use_SUSAN": true`` in particles-producing steps (`"DynamoAlignmentProject"` and/or `"TemplateMatchingPostProcessing"`) of your input JSON file. As well, for those steps you may change the following `SUSAN` parameters default values:
 
 ```json
-{
   "ctf_correction_method": "defocus_file",
   "susan_padding": 200,
   "per_particle_ctf_correction": "phase_flip",
   "padding_policy": "zero",
   "normalization": "zm"
+```
+
+Please, remember that `SUSAN` needs non-CTF-corrected aligned stacks to be generated using `"BinStacks"` before the corresponding particles-generating modules will be used:
+```json
+  "BinStacks": {
+    "binnings": [2, 4, 8],
+    "use_ctf_corrected_aligned_stack": false
+  }
+```
+
+<details>
+<summary><b> Example of full JSON file including SUSAN usage for particles generation for 80S ribosome dataset from tutorial (expand to see).</b></summary>
+
+```json
+{
+    "general": {
+        "project_name": "Ribosome",
+        "project_description": "Ribosome EMPIAR 10064",
+        "data_path": "/path/to/ribosome/data/*.mrc",
+        "processing_path": "/path/to/processing/folder",
+        "expected_symmetrie": "C1",
+        "apix": 2.62,
+        "tilt_angles": [-60.0, -58.0, -56.0, -54.0, -52.0, -50.0, -48.0, -46.0, -44.0, -42.0, -40.0, -38.0, -36.0, -34.0, -32.0, -30.0, -28.0, -26.0, -24.0, -22.0, -20.0, -18.0, -16.0, -14.0, -12.0, -10.0, -8.0, -6.0, -4.0, -2.0, 0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0],
+        "gold_bead_size_in_nm": 9,
+        "template_matching_binning": 8,
+        "reconstruction_thickness": 1400,
+        "rotation_tilt_axis": -5,
+        "as_boxes": false
+    },
+    "MetaData": {
+    },
+    "CreateStacks": {
+    },
+    "DynamoTiltSeriesAlignment": {
+    },
+    "DynamoCleanStacks": {
+    },
+    "BatchRunTomo": {
+        "skip_steps": [4],
+        "ending_step": 6
+    },
+    "StopPipeline": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 8,
+        "ending_step": 8
+    },
+    "GCTFCtfphaseflipCTFCorrection": {
+    },
+    "StopPipeline": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 10,
+        "ending_step": 13
+    },
+    "BinStacks": {
+        "binnings": [8]
+    },
+    "Reconstruct": {
+        "binnings": [8]
+    },
+    "DynamoImportTomograms": {
+    },
+    "EMDTemplateGeneration": {
+        "template_emd_number": "3420",
+        "flip_handedness": true
+    },
+    "DynamoTemplateMatching": {
+    },
+    "BinStacks": {
+        "binnings": [2, 4, 8],
+        "use_ctf_corrected_aligned_stack": false
+    },
+    "TemplateMatchingPostProcessing": {
+        "cc_std": 2.5,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_symmetrie": false,
+        "use_noise_classes": true
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_symmetrie": false,
+        "use_noise_classes": true,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 3,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1],
+        "box_size": 1.10,
+        "binning": 4,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    },
+    "StopPipeline": {
+    },
+    "DynamoAlignmentProject": {
+        "classes": 1,
+        "iterations": 1,
+        "use_noise_classes": false,
+        "swap_particles": false,
+        "use_symmetrie": false,
+        "selected_classes": [1],
+        "binning": 4,
+        "threshold":0.8
+    },
+    "DynamoAlignmentProject": {
+        "classes": 1,
+        "iterations": 1,
+        "use_noise_classes": false,
+        "swap_particles": false,
+        "use_symmetrie": false,
+        "selected_classes": [1,2],
+        "binning": 2,
+        "threshold":0.9,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    },
+    "BinStacks":{
+        "binnings": [1],
+        "use_ctf_corrected_aligned_stack": false
+    },
+    "DynamoAlignmentProject": {
+        "classes": 1,
+        "iterations": 1,
+        "use_noise_classes": false,
+        "swap_particles": false,
+        "use_symmetrie": false,
+        "selected_classes": [1,2],
+        "binning": 1,
+        "threshold": 1,
+        "dt_crop_in_memory": 0,
+        "dynamo_allow_padding": 0,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    }
 }
 ```
+</details>
+</br>
 
 As well, you may divide particles into so-called boxes (`Dynamo` dboxes-like batches) using ``"as_boxes": true`` (which is default) in ``"general"`` section of your JSON file:
 - `Dynamo`: batch size is permanent and equal to 1000 prtcs/batch;
 - `SUSAN`: batch size can be set by changing ``"susan_particles_batch"`` parameter default value (1000 prts/batch) in ``"general"`` section of an input JSON file.
+
+<details>
+<summary><b> Example of full JSON file including SUSAN usage for particles generation with packaging particles in Dynamo-like boxes for 80S ribosome dataset from tutorial (expand to see).</b></summary>
+
+```json
+{
+    "general": {
+        "project_name": "Ribosome",
+        "project_description": "Ribosome EMPIAR 10064",
+        "data_path": "/path/to/ribosome/data/*.mrc",
+        "processing_path": "/path/to/processing/folder",
+        "expected_symmetrie": "C1",
+        "apix": 2.62,
+        "tilt_angles": [-60.0, -58.0, -56.0, -54.0, -52.0, -50.0, -48.0, -46.0, -44.0, -42.0, -40.0, -38.0, -36.0, -34.0, -32.0, -30.0, -28.0, -26.0, -24.0, -22.0, -20.0, -18.0, -16.0, -14.0, -12.0, -10.0, -8.0, -6.0, -4.0, -2.0, 0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0],
+        "gold_bead_size_in_nm": 9,
+        "template_matching_binning": 8,
+        "reconstruction_thickness": 1400,
+        "rotation_tilt_axis": -5,
+        "as_boxes": true,
+        "susan_particle_batch": 2000
+    },
+    "MetaData": {
+    },
+    "CreateStacks": {
+    },
+    "DynamoTiltSeriesAlignment": {
+    },
+    "DynamoCleanStacks": {
+    },
+    "BatchRunTomo": {
+        "skip_steps": [4],
+        "ending_step": 6
+    },
+    "StopPipeline": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 8,
+        "ending_step": 8
+    },
+    "GCTFCtfphaseflipCTFCorrection": {
+    },
+    "StopPipeline": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 10,
+        "ending_step": 13
+    },
+    "BinStacks": {
+        "binnings": [8]
+    },
+    "Reconstruct": {
+        "binnings": [8]
+    },
+    "DynamoImportTomograms": {
+    },
+    "EMDTemplateGeneration": {
+        "template_emd_number": "3420",
+        "flip_handedness": true
+    },
+    "DynamoTemplateMatching": {
+    },
+    "BinStacks": {
+        "binnings": [2, 4, 8],
+        "use_ctf_corrected_aligned_stack": false
+    },
+    "TemplateMatchingPostProcessing": {
+        "cc_std": 2.5,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_symmetrie": false,
+        "use_noise_classes": true
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_symmetrie": false,
+        "use_noise_classes": true,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 4,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1]
+    },
+    "DynamoAlignmentProject": {
+        "iterations": 3,
+        "classes": 3,
+        "use_noise_classes": true,
+        "use_symmetrie": false,
+        "selected_classes": [1],
+        "box_size": 1.10,
+        "binning": 4,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    },
+    "StopPipeline": {
+    },
+    "DynamoAlignmentProject": {
+        "classes": 1,
+        "iterations": 1,
+        "use_noise_classes": false,
+        "swap_particles": false,
+        "use_symmetrie": false,
+        "selected_classes": [1],
+        "binning": 4,
+        "threshold":0.8
+    },
+    "DynamoAlignmentProject": {
+        "classes": 1,
+        "iterations": 1,
+        "use_noise_classes": false,
+        "swap_particles": false,
+        "use_symmetrie": false,
+        "selected_classes": [1,2],
+        "binning": 2,
+        "threshold":0.9,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    },
+    "BinStacks":{
+        "binnings": [1],
+        "use_ctf_corrected_aligned_stack": false
+    },
+    "DynamoAlignmentProject": {
+        "classes": 1,
+        "iterations": 1,
+        "use_noise_classes": false,
+        "swap_particles": false,
+        "use_symmetrie": false,
+        "selected_classes": [1,2],
+        "binning": 1,
+        "threshold": 1,
+        "dt_crop_in_memory": 0,
+        "dynamo_allow_padding": 0,
+        "use_SUSAN": true,
+        "susan_padding": 40
+    }
+}
+```
+</details>
 
 # Executing the Workflow
 
