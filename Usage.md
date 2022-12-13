@@ -768,6 +768,155 @@ Or type the following command in the command window of MATLAB if you are using t
 
 
 ## Cleanup
+### Since 24-Nov-2022
+
+To delete intermediate files in the `TomoBEAR` project folder you may use one of the following clean-up modes:
+- `cleanup` - in this case intermediate files will be deleted **only for those** processing steps where is used flag `"keep_intermediates": false`;
+- `cleanup_all` - in this case intermediate files will be deleted **for all** processing steps **except for those** where is used flag `"keep_intermediates": true`.
+
+If `"keep_intermediates": false` is used for some step, the corresponding files to be deleted are provided in the table below.
+
+| Processing step   | Files to be deleted           |
+|:------------------|:------------------------------|
+|**MotionCor2**     |___\*.mrc___ from **SortFiles**<br>gain file(s) from **MotionCor2**|
+|**CreateStacks**     |___\*.mrc___ from **MotionCor2**|
+|**DynamoCleanStacks**     |___\*_norm.mrc___ from **CreateStacks**<br>___*.AWF/___ from **DynamoTiltSeriesAlignment**|
+|**GCTFCtfphaseflipCtfCorrection**     |___slices/___ from **GCTFCtfphaseflipCtfCorrection**|
+
+If user utilizes `cleanup_all` mode, deletion of all provided above files and folders may already save up to 30% of space initially occupied by the project folder.
+
+#### Example 1
+Let's consider you want to perform cleanup **only for** intermediate files associated with the step **MotionCor2** (i.e. delete files-folders listed in line 1 in the table above). Corresponding example of the JSON file for that cleanup setup is provided below:
+
+```json
+{
+    "general": {
+        "project_name": "your project name",
+        "project_description": "your project name description",
+        "data_path": "/path/to/data/folder/prefix*.tif",
+        "processing_path": "/path/to/processing/folder",
+        "expected_symmetrie": "Cx",
+        "gold_bead_size_in_nm": xx,
+        "rotation_tilt_axis": xx,
+        "aligned_stack_binning": 8,
+        "pre_aligned_stack_binning": 8,
+        "reconstruction_thickness": xxxx
+    },
+    "MetaData": {
+    },
+    "SortFiles": {
+    },
+    "MotionCor2": {
+        "keep_intermediates": false
+    },
+    "CreateStacks": {
+    },
+    "DynamoTiltSeriesAlignment": {
+    },
+    "DynamoCleanStacks": {
+    },
+    "BatchRunTomo": {
+        "skip_steps": [4],
+        "ending_step": 6
+    },
+    "StopPipeline": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 8,
+        "ending_step": 8
+    },
+    "GCTFCtfphaseflipCTFCorrection": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 10,
+        "ending_step": 13
+    },
+    "BinStacks": {
+    },
+    "Reconstruct": {
+    }
+}
+```
+
+which you have to run using the following command in the MATLAB command window:
+
+```matlab
+    runTomoBear("cleanup", "/path/to/project.json", "/path/to/defaults.json");
+```
+
+or in the shell using the following command:
+
+```shell
+    ./run_tomoBEAR.sh cleanup /path/to/project.json /path/to/defaults.json
+```
+
+#### Example 2
+Let's consider you want to perform cleanup **for all** intermediate files **except for** those which are associated with the step **GCTFCtfphaseflipCTFCorrection** (i.e. delete files/folders listed in lines 1-3 in the table above). Corresponding example of the JSON file for that cleanup setup is provided below:
+
+
+```json
+{
+    "general": {
+        "project_name": "your project name",
+        "project_description": "your project name description",
+        "data_path": "/path/to/data/folder/prefix*.tif",
+        "processing_path": "/path/to/processing/folder",
+        "expected_symmetrie": "Cx",
+        "gold_bead_size_in_nm": xx,
+        "rotation_tilt_axis": xx,
+        "aligned_stack_binning": 8,
+        "pre_aligned_stack_binning": 8,
+        "reconstruction_thickness": xxxx
+    },
+    "MetaData": {
+    },
+    "SortFiles": {
+    },
+    "MotionCor2": {
+    },
+    "CreateStacks": {
+    },
+    "DynamoTiltSeriesAlignment": {
+    },
+    "DynamoCleanStacks": {
+    },
+    "BatchRunTomo": {
+        "skip_steps": [4],
+        "ending_step": 6
+    },
+    "StopPipeline": {
+    },
+    "BatchRunTomo": {
+        "starting_step": 8,
+        "ending_step": 8
+    },
+    "GCTFCtfphaseflipCTFCorrection": {
+        "keep_intermediates": true
+    },
+    "BatchRunTomo": {
+        "starting_step": 10,
+        "ending_step": 13
+    },
+    "BinStacks": {
+    },
+    "Reconstruct": {
+    }
+}
+```
+
+which you have to run using the following command in the MATLAB command window:
+
+```matlab
+    runTomoBear("cleanup_all", "/path/to/project.json", "/path/to/defaults.json");
+```
+
+or in the shell using the following command:
+
+```shell
+    ./run_tomoBEAR.sh cleanup_all /path/to/project.json /path/to/defaults.json
+```
+
+### Before 24-Nov-2022
 
 If the later described **keep_intermediates** flag is set during the
 processing of a project to true you can cleanup the not needed
@@ -800,7 +949,7 @@ Here is the shell command which you need to run in this form from the command li
     ./run_tomoBEAR.sh cleanup /path/to/project.json /path/to/defaults.json
 ```
 
-If you use MATLAB for the execution of tomoBEAR you need to type the following statement in the command window of MATLAB
+If you use MATLAB for the execution of `TomoBEAR` you need to type the following statement in the command window of MATLAB
 
 ```matlab
     runTomoBear("cleanup", "/path/to/project.json", "/path/to/defaults.json");
