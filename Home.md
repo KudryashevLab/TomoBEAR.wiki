@@ -1,6 +1,6 @@
 # Welcome to the TomoBEAR wiki!
 
-**Currently we are at the experimental pre-release stage, we will be happy if you try it. Please report to [Issue Tracker system](https://github.com/KudryashevLab/TomoBEAR/issues) or write to us in you have problems:
+**Currently we are at the experimental release stage, we will be happy if you try it. Please report to [Issue Tracker system](https://github.com/KudryashevLab/TomoBEAR/issues) or write to us in you have problems:
 
 [Artsemi Yushkevich (Contributing Developer)](mailto:Artsemi.Yushkevich@mdc-berlin.de?subject=[GitHub]%20TomoBEAR) - Ph.D. student in the [In situ Structural Biology Group](https://www.mdc-berlin.de/kudryashev) at the [MDC Berlin (Max Delbrück Center of Molecular Medicine)](https://www.mdc-berlin.de) in Berlin, Germany** 
 
