@@ -1,4 +1,5 @@
-Currently we are at the stage of alpha testing, we will be happy if you try it, we will help you to get going. Please write to Nikita Balyschew (nibalysc@biophys.mpg.de) if you have problems.
+Currently we are at the stage of testing, we will be happy if you try it, we will help you to get going. Please write to 
+[Artsemi Yushkevich ](mailto:Artsemi.Yushkevich@mdc-berlin.de?subject=[GitHub]%20TomoBEAR) if you have problems.
 
 
 # Prerequisites
