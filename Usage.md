@@ -720,14 +720,25 @@ which are described further in the following chapters.
 
 ## Local Execution (Offline)
 
-To execute the workflow you just need to type in shell:
+To execute the workflow, you need to start MATLAB from the TomoBEAR cloned code folder using
+
 ```shell
-    ./run_tomoBEAR.sh local /path/to/project.json /path/to/defaults.json
+./run_matlab.sh
 ```
-or in the MATLAB command window:
+
+and then you need to type in the MATLAB command window:
+
 ```matlab
-    runTomoBear("local", "/path/to/input.json", "/path/to/defaults.json")
+    runTomoBear("local", "/path/to/project/input.json", "/path/to/defaults.json")
 ```
+
+To run a workflow using a standalone TomoBEAR version, you need to go into the TomoBEAR cloned code folder (which should also contain executable `TomoBEAR`) and to run in the shell the following command:
+
+```shell
+    ./TomoBEAR local /path/to/project/input.json /path/to/defaults.json
+```
+
+This action assumes you have already configured everything according to the section [[ Standalone (Installation and Setup) | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#standalone ]].
 
 ## Local Execution (Live)
 **This is an experimental feature which is currently available only in development version under `develop_live` branch. Note that other `TomoBEAR` functionality in that brunch may differ from `main`.**
