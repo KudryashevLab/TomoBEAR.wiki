@@ -48,10 +48,15 @@ After that change to the folder tomoBEAR with
 
 Inside of the tomoBEAR folder you will find a configurations folder in which the file `defaults.json` can be found. Open the file `defaults.json` and adjust the following variables inside the general section
 
-* `"pipeline_location": ""` put in the double quotes the location of tomoBEAR
+* `"pipeline_location": ""` put in the double quotes the location of cloned TomoBEAR
 * `"motion_correction_command": ""` put in the double quotes the executable name of MotionCor2 or the full path (with the executable name)
 * `"ctf_correction_command": ""` put in the double quotes the executable name of Gctf or the full path (with the executable name)
 * `"dynamo_path": ""` put in the double quotes the path to your dynamo folder
+
+Optionally you can set up as well the following variables inside the `"general"` section:
+
+* `"aretomo_command": ""` put in the double quotes the executable name of AreTomo or the full path (with the executable name)
+* `"SUSAN_path": ""` put in the double quotes the location of cloned SUSAN
 
 If you use the Linux module system please insert the module names which need to be loaded to make all the necessary software available and working in the following variable in the general section
 
@@ -61,11 +66,11 @@ Afterwards start MATLAB with the command
 
 * `./run_matlab.sh`
 
-if MATLAB is in your systems `PATH` variable.
+To be able to run that MATLAB should be in your system's `PATH` variable.
+The first time you start TomoBEAR after cloning it, initialization of necessary paths will be automatically performed, which could take a couple of minutes. But no worries, this is happening only once per the TomoBEAR clone you have fetched.
 
 ## Standalone
 **The standalone (binary) version is not released yet, but it will be available soon (in late January 2023). We are sorry for any inconveniences! Stay tuned!**
-
 
 TomoBEAR can also be used as a standalone application for that you will need the standalone package itself which can be found [here](https://github.com/KudryashevLab/tomoBEAR/releases) with all the additional software which is mentioned below installed. Additionally you will need the MCR (MATLAB Compiled Runtime) from [here](https://www.mathworks.com/products/compiler/matlab-runtime.html). There you need to get the newest [MCR 2021a](https://ssd.mathworks.com/supportfiles/downloads/R2021a/Release/4/deployment_files/installer/complete/glnxa64/MATLAB_Runtime_R2021a_Update_4_glnxa64.zip) to be able to run tomoBEAR. When the download of the MCR is finished you will need to give it execution rights.
 
@@ -85,25 +90,36 @@ Change to the directory where the files were extracted and run the installation 
 
 * `./install`
 
-When the installation is finished remember the install path of the MCR as it needs to be insert in the `defaults.json` configuration file in the `general` section as shown below
+When the installation is finished, remember to include to the enviromental variable `LD_LIBRARY_PATH` the following paths of the installed MCR libraries: 
 
-```json
-"general":{
-...
-    "mcr_location": "/path/to/MCR/v9xx"
-...
-}
+```bash
+/usr/local/MATLAB/MATLAB_Runtime/v910/runtime/glnxa64
+/usr/local/MATLAB/MATLAB_Runtime/v910/bin/glnxa64
+/usr/local/MATLAB/MATLAB_Runtime/v910/sys/os/glnxa64
+/usr/local/MATLAB/MATLAB_Runtime/v910/extern/bin/glnxa64
 ```
 
-Find also the variable named `pipeline_location` in the `general` section in the `defaults.json` file and set it to the path where you have TomoBEAR cloned.
+Inside of the cloned TomoBEAR folder you will find a "configurations" folder in which the file `defaults.json` can be found. Open the file `defaults.json` and adjust the following variables inside the `"general"` section:
 
-```json
-"general":{
-...
-    "pipeline_location": "/path/to/TomoBEAR"
-...
-}
-```
+* `"pipeline_location": ""` put in the double quotes the location of cloned TomoBEAR
+* `"motion_correction_command": ""` put in the double quotes the executable name of MotionCor2 or the full path (with the executable name)
+* `"ctf_correction_command": ""` put in the double quotes the executable name of Gctf or the full path (with the executable name)
+* `"dynamo_path": ""` put in the double quotes the path to your dynamo folder
+
+Optionally you can set up as well the following variables inside the `"general"` section:
+
+* `"aretomo_command": ""` put in the double quotes the executable name of AreTomo or the full path (with the executable name)
+* `"SUSAN_path": ""` put in the double quotes the location of cloned SUSAN
+
+If you use the Linux module system please insert the module names which need to be loaded to make all the necessary software available and working in the following variable in the general section
+
+* `"modules": ["IMOD_module", "Gctf_module", "MotionCor2_module", "CUDA_module_1", "CUDA_module_2"]`
+
+Afterwards initialize the current TomoBEAR standalone by running 
+
+* `./TomoBEAR init`
+
+which will perform the initialization of necessary paths automatically, which could take a couple of minutes. But this you should do only once per the TomoBEAR clone you have fetched.
 
 ## Additional Software
 
