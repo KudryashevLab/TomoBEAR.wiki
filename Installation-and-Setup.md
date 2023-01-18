@@ -27,10 +27,10 @@ You need enough storage to store your data and all the intermediate data and res
 
 There are two ways to operate tomoBEAR.
 
-* The first way is to use it directly from MATLAB
-* The second way is to use a standalone executable which is available precompiled or can be compiled on your own
+* The first way is to [[ use it directly from MATLAB | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#matlab ]]
+* The second way is to [[ use a standalone executable which is available precompiled | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#standalone ]]
 
-For both methods of operation you have to install the additional software mentioned below in the chapter of the same name.
+For both methods of operation, you have to install essential dependencies (Dynamo, IMOD, MotionCor2 and GCTF) and may as well install optional dependencies (SUSAN, AreTomo, etc.). The corresponding links you may find in the section [[ Additional software | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#additional-software ]].
 
 ## MATLAB
 
@@ -198,11 +198,11 @@ To install and use SUSAN follow the instructions in the [SUSAN](https://github.c
 
 #### Anaconda
 
-TomoBEAR can use various python based techniques to extend its functionality like using a neural net based picker or a neural net based denoising algorithm. For that it assumes you have Anaconda or Miniconda installed. For that either use your OS included package manager or install it from the [Anaconda](https://www.anaconda.com/products/individual) web page. You can also take the miniconda installation to save on space and inodes.
+TomoBEAR can use various python based techniques to extend its functionality like using a neural net-based picker or a neural net-based denoising algorithm. For that, it assumes you have Anaconda or Miniconda installed. For that either use your OS-included package manager or install it from the [Anaconda](https://www.anaconda.com/products/individual) web page. You can also take the miniconda installation to save on space and inodes.
 
 #### CryoCARE
 
-CryoCARE is a neural net based denoising framework based on convolutional neural nets and the u-net architecture which can learn to denoise cryo images. With TomoBEAR it is possible to denoise tomograms with the help of CryoCARE. To be able to do so it needs to be installed. For that please clone the [CryoCARE](https://github.com/juglab/cryoCARE_pip) implementation from [juglab](https://github.com/juglab) and follow the instructions on their page.
+CryoCARE is a neural net-based denoising framework based on convolutional neural nets and the u-net architecture which can learn to denoise cryo images. With TomoBEAR it is possible to denoise tomograms with the help of CryoCARE. To be able to do so it needs to be installed. For that please clone the [CryoCARE](https://github.com/juglab/cryoCARE_pip) implementation from [juglab](https://github.com/juglab) and follow the instructions on their page.
 
 
 
@@ -210,12 +210,11 @@ CryoCARE is a neural net based denoising framework based on convolutional neural
 
 Please follow the instructions for all the software packages you
 downloaded. At best you will find the paths to the executables of the
-downlaoded software in your `PATH` variable of your Linux system. If this
+downloaded software in your `PATH` variable of your Linux system. If this
 is not the case you need to adjust the paths to the executables in the
 `defaults.json` file which you can find in the folder `configurations`.
 
-The keys where the values need to be adjusted can be found in the
-general section of the JSON file and are the following ones:
+The keys where the values need to be adjusted can be found in the section `general` of the JSON file and are the following ones:
 
 * `"pipeline_location": ""`
 * `"motion_correction_command": ""`
@@ -225,12 +224,12 @@ general section of the JSON file and are the following ones:
 If you don't have the software in your path you can provide the full
 path to the executable as the value. Also if you downloaded a newer
 version you will need to adjust the name of the executable even if you
-can find it in the PATH variable. Also be sure to use a version which
+can find it in the PATH variable. Also, be sure to use a version that
 supports your current CUDA installation. Sometimes newer CUDA libraries
 can handle versions compiled with older CUDA libraries. So it is worth
-to try executables compiled for older CUDA libraries if you have newer
+trying executables compiled for older CUDA libraries if you have newer
 ones installed.
 
 If you install IMOD the normal way then IMOD should be already in your
 `PATH` variable and therefore callable from everywhere. This is the only
-way supported by tomoBEAR.
+way supported by TomoBEAR.
