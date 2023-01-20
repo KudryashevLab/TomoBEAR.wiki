@@ -1,7 +1,7 @@
-Currently we are at the stage of testing, we will be happy if you try it, we will help you to get going. Please write to 
-[Artsemi Yushkevich ](mailto:Artsemi.Yushkevich@mdc-berlin.de?subject=[GitHub]%20TomoBEAR) if you have problems.
+Currently we are at the stage of testing, we will be happy if you try it, we will help you to get going. Please get back to us by using our [Issue Tracker](https://github.com/KudryashevLab/TomoBEAR/issues) or write to
+[Artsemi Yushkevich](mailto:Artsemi.Yushkevich@mdc-berlin.de?subject=[GitHub]%20TomoBEAR) if you have problems.
 
-**The standalone (binary) version is not released yet, but it will be available soon (in late January 2023). We are sorry for any inconveniences.**
+:tada:**The first standalone executable release for GPU workstations is available now! tada You may find it on the [Releases page](https://github.com/KudryashevLab/TomoBEAR/releases).**:tada:
 
 # Prerequisites
 
@@ -25,24 +25,24 @@ You need enough storage to store your data and all the intermediate data and res
 
 # Setup
 
-There are two ways to operate tomoBEAR.
+There are two ways to operate TomoBEAR.
 
 * The first way is to [[ use it directly from MATLAB | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#matlab ]]
 * The second way is to [[ use a standalone executable which is available precompiled | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#standalone ]]
 
-For both methods of operation, you have to install essential dependencies (Dynamo, IMOD, MotionCor2 and GCTF) and may as well install optional dependencies (SUSAN, AreTomo, etc.). The corresponding links you may find in the section [[ Additional software | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#additional-software ]].
+For both methods of operation, you will need to get TomoBEAR source code and to get and install its dependencies. Thus, you have to install essential dependencies (Dynamo, IMOD, MotionCor2 and GCTF) and may additionally install optional ones (SUSAN, AreTomo, etc.). The corresponding links you may find in the section [[ Additional software | https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#additional-software ]].
 
 ## MATLAB
 
-If you want to run on a local machine then it is advised to run tomoBEAR from within MATLAB. This way you also don't need to download and install the MATLAB Compiled Runtime (MCR) if it is not already installed in your facility.
+If you want to run on a local machine then it is advised to run TomoBEAR from within MATLAB. This way you also don't need to download and install the MATLAB Compiled Runtime (MCR) if it is not already installed in your facility.
 
 It is adviced to use the following MATLAB release under which the software was tested: MATLAB R2021a.
 
-Everything you need to get tomoBEAR on your machine is to change to some folder where you want to have tomoBEAR and execute the following command
+Everything you need to get TomoBEAR on your machine is to change to some folder where you want to have TomoBEAR and execute the following command
 
 * `git clone https://github.com/KudryashevLab/tomoBEAR.git`.
 
-After that change to the folder tomoBEAR with
+After that change to the folder TomoBEAR with
 
 * `cd tomoBEAR`
 
@@ -70,10 +70,12 @@ To be able to run that MATLAB should be in your system's `PATH` variable.
 The first time you start TomoBEAR after cloning it, initialization of necessary paths will be automatically performed, which could take a couple of minutes. But no worries, this is happening only once per the TomoBEAR clone you have fetched.
 
 ## Standalone
-**The standalone (binary) version is not released yet, but it will be available soon (in late January 2023). We are sorry for any inconveniences! Stay tuned!**
 
-TomoBEAR can also be used as a standalone application for that you will need the standalone package itself which can be found [here](https://github.com/KudryashevLab/tomoBEAR/releases) with all the additional software which is mentioned below installed. Additionally you will need the MCR (MATLAB Compiled Runtime) from [here](https://www.mathworks.com/products/compiler/matlab-runtime.html). There you need to get the newest [MCR 2021a](https://ssd.mathworks.com/supportfiles/downloads/R2021a/Release/4/deployment_files/installer/complete/glnxa64/MATLAB_Runtime_R2021a_Update_4_glnxa64.zip) to be able to run tomoBEAR. When the download of the MCR is finished you will need to give it execution rights.
+TomoBEAR can also be used as a standalone application. For that you will need the standalone package itself which can be found on the [Releases page](https://github.com/KudryashevLab/tomoBEAR/releases). You have to download the zipped source code and the corresponding attached binary called `TomoBEAR`. Further you need to unzip archive with the source code and put in that folder downloaded `TomoBEAR` binary. 
 
+As well, you will need to install and setup the additional software which is [mentioned below](https://github.com/KudryashevLab/TomoBEAR/wiki/Installation-and-Setup#additional-software).
+
+Additionally you will need the MCR (MATLAB Compiled Runtime) from [here](https://www.mathworks.com/products/compiler/matlab-runtime.html). There you need to get the newest **MCR 2021a** to be able to run TomoBEAR. When the download of the MCR is finished you will need to give it execution rights.
 For that change to the folder where the file was downloaded to and execute the following command
 
 * `chmod u+x MATLAB_Runtime_R2021a_Update_4_glnxa64.zip`
@@ -115,7 +117,7 @@ If you use the Linux module system please insert the module names which need to 
 
 * `"modules": ["IMOD_module", "Gctf_module", "MotionCor2_module", "CUDA_module_1", "CUDA_module_2"]`
 
-Afterwards initialize the current TomoBEAR standalone by running 
+Afterwards initialize the current TomoBEAR standalone by running (from TomoBEAR code directory)
 
 * `./TomoBEAR init`
 
